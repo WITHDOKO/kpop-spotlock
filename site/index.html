@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>KPOP SPOTLOCK — Targeted skin retouching for video</title>
+<meta name="description" content="An AI skill for precision skin retouching in video. Compare the same frame before and after, then see how to brief your editing assistant.">
+<meta name="theme-color" content="#0b1210"><meta property="og:title" content="KPOP SPOTLOCK · Video retouching skill"><meta property="og:description" content="One spot. A moving close-up. See the difference at the same frame."><meta property="og:image" content="share.jpg"><meta property="og:type" content="website">
+<link rel="icon" href="logo.svg" type="image/svg+xml"><link rel="stylesheet" href="site.css">
+<script defer src="marks.js"></script><script defer src="app.js"></script></head>
+<body>
+<svg aria-hidden="true" class="symbols" xmlns="http://www.w3.org/2000/svg">
+<symbol id="play" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M6 4.8c0-1.1 1.2-1.7 2.1-1.1l12 7.2c.9.5.9 1.7 0 2.2l-12 7.2C7.2 20.9 6 20.3 6 19.2Z"/></symbol>
+<symbol id="pause" viewBox="0 0 24 24"><path stroke-width="4.4" d="M7 4v16m10-16v16"/></symbol>
+<symbol id="git" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 .8a11.4 11.4 0 0 0-3.6 22.2c.6.1.8-.2.8-.6v-2.2c-3.2.7-3.9-1.4-3.9-1.4-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.7 2.7 1.2 3.3.9.1-.7.4-1.2.7-1.5-2.5-.3-5.2-1.3-5.2-5.6 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0C17 4.9 18 5.2 18 5.2c.6 1.6.2 2.8.1 3.1.8.8 1.2 1.8 1.2 3.1 0 4.3-2.7 5.3-5.2 5.6.4.4.8 1.1.8 2.1v3.3c0 .4.2.7.8.6A11.4 11.4 0 0 0 12 .8Z"/></symbol>
+<symbol id="globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.4"/><ellipse cx="12" cy="12" rx="4.4" ry="9.4"/><path d="M3 12h18"/></symbol>
+<symbol id="plus" viewBox="0 0 24 24"><circle cx="10.6" cy="10.6" r="7.2"/><path d="m16 16 5 5M7 10.6h7m-3.5-3.5v7"/></symbol>
+<symbol id="cross" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></symbol>
+<symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="3"/><path d="M15 5V4a1 1 0 0 0-1-1H5a2 2 0 0 0-2 2v9a1 1 0 0 0 1 1h1"/></symbol>
+</svg>
+<header><div class="wrap top"><a class="brand" href="#top"><img src="logo.svg" width="35" height="26" alt="">KPOP SPOTLOCK</a>
+<nav id="nav"><a href="#demo" data-i="demo">Demo</a><a href="#workflow" data-i="how">How it works</a><a href="#pricing" data-i="price">Pricing</a><a href="#faq">FAQ</a></nav>
+<div class="tools"><button id="lang"><svg><use href="#globe"/></svg><span>EN</span></button><a href="https://github.com/WITHDOKO/kpop-spotlock" class="git"><svg><use href="#git"/></svg><span>GitHub</span></a><button id="menu" aria-label="Menu" aria-expanded="false" aria-controls="nav"><svg><path d="M3 8h18M3 16h18"/></svg></button></div>
+</div></header>
+<main id="top">
+<section class="wrap hero" id="demo">
+<div class="pitch">
+<div class="eyebrow"><i></i><span data-i="tag">AI VIDEO RETOUCHING SKILL</span></div>
+<h1><span data-i="h1">Lose the spot.</span><br><em data-i="h2">Keep the take.</em></h1>
+<p data-i="lead">Tell your AI assistant which blemish to follow. Keep the skin texture, lighting and expression that made the shot work.</p>
+<div class="actions"><button class="cta filmOpen"><svg><use href="#play"/></svg><span data-i="watch">Watch the film</span><small>1:00</small></button><a class="secondary" href="#workflow" data-i="how">How it works</a></div>
+<div class="compat"><span data-i="for">Designed for</span><strong>Codex</strong><b></b><strong>Claude Code</strong></div>
+</div>
+<div class="visor">
+<div class="picture" id="picture">
+<img class="cover" src="cover.jpg" alt="AI-generated adult portrait" id="fallback" width="1080" height="1140">
+<video id="source" src="compare.mp4" muted playsinline preload="metadata" aria-hidden="true" hidden></video>
+<canvas id="stage" width="1080" height="1140" aria-hidden="true"></canvas>
+<div class="spot" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+<div class="tabs" role="group" aria-label="Comparison"><button id="raw" aria-pressed="true" data-i="before">Before</button><button id="clean" aria-pressed="false" data-i="after">After</button></div>
+<button id="zoom" aria-pressed="false" aria-label="Zoom in"><svg><use href="#plus"/></svg></button>
+<div class="control"><button id="run" aria-label="Play"><svg><use href="#play"/></svg></button><input type="range" id="seek" min="0" max="95" value="24" step="1" aria-label="Frame"><output id="clock" for="seek">00:01:00</output></div>
+</div>
+<div class="caption"><span data-i="source">AI-generated model</span><span>04s &nbsp; / &nbsp; 24 FPS</span></div>
+</div>
+</section>
+<section class="split" id="workflow"><div class="wrap inside">
+<div class="intro"><div class="eyebrow"><i></i><span data-i="how">How it works</span></div>
+<h2 data-i="noteTitle">Start with a client note.</h2><p data-i="brief">A single detail, a time range and a clear boundary. Choose an example to see the brief you can give your assistant.</p></div>
+<div class="example">
+<div class="examples"><button data-example="0" aria-pressed="true" data-i="ex0">One spot</button><button data-example="1" aria-pressed="false" data-i="ex1">Occlusion</button><button data-example="2" aria-pressed="false" data-i="ex2">Revision</button></div>
+<blockquote id="quote" aria-live="polite"></blockquote>
+<div class="exbottom"><span data-i="sample">Example prompt</span><button id="copyBtn"><svg><use href="#copy"/></svg><span data-i="copy">Copy prompt</span></button></div>
+<div role="status" id="copyStatus"></div></div>
+<div class="steps">
+<div><h3 data-i="st1">Add the skill</h3><p data-i="st1p">Unzip the package and add the kpop-spotlock folder to your assistant’s skills directory.</p></div>
+<div><h3 data-i="st2">Name the target</h3><p data-i="st2p">Share the footage in a compatible workspace. Tell the assistant what to change and what to leave alone.</p></div>
+<div><h3 data-i="st3">Review the cut</h3><p data-i="st3p">Open the review MP4 and inspect flagged frames. In a text-only chat, use the editor brief and checklist.</p></div>
+</div>
+</div></section>
+<section class="wrap proof"><div class="intro"><div class="eyebrow"><i></i><span data-i="test">The test shot</span></div><h2 data-i="proofTitle">Same frame. Closer look.</h2><p data-i="proof">One four-second close-up of an AI-generated adult. The assistant used local video tools and code written for this shot. The scan in the film is an edit for comparison.</p><p data-i="limits">This clip shows one blemish. Results under different lighting, after occlusion or with multiple faces still need review.</p></div>
+<div class="details"><figure><img loading="lazy" src="cover.jpg" width="1080" height="1140" alt=""><figcaption data-i="before">Before</figcaption></figure><figure><img loading="lazy" src="finish.jpg" width="1080" height="1140" alt=""><figcaption data-i="after">After</figcaption></figure></div></section>
+<section id="pricing" class="wrap purchase"><div><div class="eyebrow"><i></i><span data-i="plan">PLANNED SUBSCRIPTION</span></div><h2>US$7 <span data-i="per">/ month</span></h2></div>
+<div><h3 data-i="planTitle">One editor. One skill.</h3><p data-i="includes">One downloadable ZIP with four Markdown files and updates. Bring your own AI assistant and video tools.</p><p class="coming" data-i="pre">Pre-launch · Checkout is not open yet.</p></div></section>
+<section id="faq" class="wrap faq"><h2>FAQ</h2><div>
+<details><summary data-i="q1">Can I use it with a chat window alone?</summary><p data-i="a1"></p></details>
+<details><summary data-i="q2">Do I need to upload footage here?</summary><p data-i="a2"></p></details>
+<details><summary data-i="q3">What happens when the spot is hidden?</summary><p data-i="a3"></p></details>
+<details><summary data-i="q4">Can I buy it today?</summary><p data-i="a4"></p></details>
+</div></section></main>
+<footer><div class="wrap"><a class="brand" href="#top"><img src="logo.svg" alt="" width="28" height="21">KPOP SPOTLOCK</a><span>© 2026 KPOP SPOTLOCK</span><a class="contact" href="mailto:kpopspotlock@gmail.com">kpopspotlock@gmail.com</a></div></footer>
+<dialog id="screen" aria-labelledby="filmTitle"><div class="dialogBar"><strong id="filmTitle">KPOP SPOTLOCK</strong><button id="close" aria-label="Close"><svg><use href="#cross"/></svg></button></div>
+<video id="film" controls playsinline preload="none"></video><div class="dialogBar"><span data-i="filmCaption">Product film · 1 min</span><a id="file" data-i="direct" href="product-en.mp4">Open MP4</a></div></dialog>
+</body></html>
